@@ -1,0 +1,380 @@
+/* ----Estilização universal da página---- */
+/* Reset universal: faz padding e borda entrarem no cálculo de largura/altura (evita quebras de layout) */
+* {
+  box-sizing: border-box;
+}
+
+/* Estilos base do documento: remove margens padrão e define tema escuro e tipografia principal */
+body {
+  margin: 0;
+  color: #f3f4f6;
+  background-color: #141414;
+  /* Usa Inter e mantém fallbacks do sistema caso a fonte externa demore ou falhe */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+
+/* ----Estilos do cabeçalho e menu de navegação---- */
+/* Barra superior em Flexbox: separa identidade à esquerda e links à direita */
+.navbar {
+  margin: 0 auto;
+  padding: 20px 32px;
+  background-color: #191c22;
+  /* Borda sutil translúcida para delimitar o cabeçalho no tema escuro */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Empilha título e slogan verticalmente dentro da marca */
+.marca {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Aplica a fonte de destaque (Outfit) aos títulos principais e à marca */
+.logo,
+h1,
+h2 {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.logo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #f9fafb;
+  line-height: 1.2;
+}
+
+/* Subtítulo discreto em tom dourado para reforçar a identidade do cinema */
+.tagline {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #d4b483; 
+}
+
+/* Remove marcadores da lista e alinha os itens do menu horizontalmente */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  padding: 8px 16px;
+  color: #d4b483;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Feedback visual no hover (destaque vermelho inspirado em cinema) */
+.menu a:hover {
+  background-color: #B71511;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+
+/* ----Estilos do conteúdo principal---- */
+/* Container base para alinhar foto e seções ao mesmo trilho do menu */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 32px); /* respiro lateral recomendado no mobile e desktop */
+}
+
+/* Imagem de destaque da abertura com enquadramento controlado */
+#foto-cinema {
+  margin-top: 24px;
+  margin-bottom: 32px;
+  display: block;
+  width: 100%;
+  max-height: 520px; /* evita que a foto fique gigante em telas altas */
+  object-fit: cover; /* recorta sem distorcer */
+  border-radius: 16px 16px 16px 16px; /* encaixa bem se o topo do menu for arredondado */
+}
+
+/* Separador inferior padrão entre as seções principais do conteúdo */
+#inicio,
+#programacao,
+#localizacao {
+  padding-bottom: clamp(32px, 5vw, 56px); /* respiro entre o conteúdo e a linha */
+  margin-bottom: clamp(32px, 5vw, 56px); /* respiro entre a linha e a próxima seção */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Padroniza margens e altura de linha dos títulos de seção */
+#inicio h2,
+#programacao h1,
+#espaco h1,
+#localizacao h2,
+#avaliacao h1 {
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+/* Eyebrows (rótulos superiores em dourado) das seções */
+#programacao > p:first-child,
+#espaco > p:first-child,
+#localizacao > p:first-child,
+#avaliacao > p:first-child {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #d4b483;
+}
+
+/* Limita a largura da linha de texto (~65 caracteres) para facilitar leitura prolongada */
+#inicio p,
+#programacao p,
+#espaco p,
+#localizacao p,
+#avaliacao p {
+  margin: 0;
+  max-width: 65ch; 
+  line-height: 1.65;
+  color: #d1d5db;
+}
+
+
+/* ----seção de programação dos filmes---- */
+/* Cabeçalho auxiliar da programação */
+.subtitulo-programacao {
+  margin-bottom: 24px;
+}
+
+/* Container do carrossel com posicionamento para as setas laterais */
+.carrossel-wrapper {
+  position: relative;
+  margin-top: 28px;
+}
+
+/* Trilho horizontal de cartazes controlado por variáveis de coluna e espaçamento */
+.grade-cartazes {
+  --gap: 24px;
+  --colunas: 3;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto; /* Ativa a rolagem horizontal */
+  scroll-snap-type: x mandatory; /* Trava o card alinhado ao soltar */
+  scroll-behavior: smooth; /* Rolagem suave ao clicar nas setas */
+  padding: 6px 2px 16px; /* Espaço para o card não cortar ao subir no hover */
+  scrollbar-width: none; /* Firefox: esconde a barra de rolagem horizontal */
+  -ms-overflow-style: none; /* Edge/IE antigo: esconde a barra de rolagem */
+}
+
+/* Chrome, Edge, Opera e Safari */
+.grade-cartazes::-webkit-scrollbar {
+  display: none;
+}
+
+/* Controles laterais do carrossel */
+.seta-carrossel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(25, 28, 34, 0.9);
+  color: #d4b483;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.seta-carrossel:hover {
+  background-color: #b71511;
+  color: #ffffff;
+}
+
+.seta-carrossel.esquerda {
+  left: -18px;
+}
+
+.seta-carrossel.direita {
+  right: -18px;
+}
+
+/* Cartaz de filme com largura proporcional ao número de colunas ativas */
+.card-filme {
+  /* Mantém exatamente 1/3 da largura útil, sem encolher e sem esticar */
+  flex: 0 0 calc((100% - (var(--colunas) - 1) * var(--gap)) / var(--colunas));
+  min-width: 0;
+  scroll-snap-align: start;
+  /* Visual do card */
+  background-color: #191c22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+/* Efeito de saltar e acender a borda amarela/dourada ao passar o mouse */
+.card-filme:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 180, 131, 0.65);
+}
+
+/* Bloco superior: imagem + textos lado a lado */
+.card-topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.poster-filme {
+  width: 130px; 
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0; 
+  display: block;
+}
+
+.info-filme {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.info-filme h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f9fafb;
+  line-height: 1.2;
+}
+
+.meta-filme {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+/* Etiqueta verde de classificação (Livre) */
+.tag-livre {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4ade80;
+  background-color: rgba(22, 101, 52, 0.35);
+}
+
+/* Link "VER SINOPSE ↗" */
+.link-sinopse {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #d4b483;
+  transition: opacity 0.2s ease;
+}
+
+.link-sinopse:hover {
+  opacity: 0.8;
+}
+
+/* Linha que separa o filme dos horários */
+.divisor-card {
+  border: none;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 0;
+}
+
+/* Bloco inferior: horários */
+.card-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.titulo-horarios {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #f3f4f6;
+}
+
+.linha-horario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hora {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+/* Etiqueta "Dublado ou Legendado" */
+.tag-audio {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tag-audio.dublado {
+  color: #60a5fa;
+  background-color: rgba(30, 64, 175, 0.35);
+}
+
+.tag-audio.legendado {
+  color: #f8b4b4;
+  background-color: rgba(183, 21, 17, 0.3);
+}
+
+/* Responsividade: 2 cards no tablet, 1 card no celular */
+@media (max-width: 980px) {
+  .grade-cartazes {
+    --colunas: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .grade-cartazes {
+    --colunas: 1;
+    --gap: 16px;
+  }
+
+  .seta-carrossel {
+    display: none; 
+  }
+}
+
+

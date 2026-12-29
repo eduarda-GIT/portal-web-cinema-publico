@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- Define o documento como HTML5 e o idioma principal em português -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Importa as famílias tipográficas usadas na interface (Inter para leitura e Outfit para destaques) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- HTML, Folha de estilos principal do portal -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- JavaScript, "defer" adia a execução do JS até o HTML terminar de carregar, evitando bloqueio da renderização -->
+    <script src="js/script.js" defer></script>
+
+    <title>Espaço Cinema Passeio</title>
+</head>
+
+<body>
+    <!-- Cabeçalho do portal -->
+    <header>
+        <nav class="navbar">
+            <div class="marca">
+                <!-- Identificação do cinema (título principal e subtítulo/slogan) -->
+                <h1 class="logo">Espaço Cinema Passeio</h1>
+                <h4 class="tagline">CULTURA PERTO DE VOCÊ</h4>
+            </div>
+
+            <!-- Menu de navegação por âncoras para as seções da página -->
+            <ul class="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#programacao">Programação</a></li>
+                <li><a href="#espaco">O cinema</a></li>
+                <li><a href="#localizacao">Localização</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal da página -->
+    <main class="container">
+
+        <!-- Seção inicial (alvo do link #inicio) com imagem de destaque e chamada principal -->
+        <div id="inicio">
+            <img id="foto-cinema" src="assets/Pipoca_em_destaque_no_cinema.png" alt="Pipoca em destaque no cinema">
+            <h2>O cinema é de todos. A experiência também</h2>
+            <p>Descubra histórias, conheça novas culturas e aproveite o cinema pertinho de você.</p>
+        </div>
+
+        <!-- Seção de programação com cabeçalho introdutório e carrossel de filmes em cartaz -->
+        <div id="programacao">
+            <p>PROGRAMAÇÃO</p>
+            <h1>O que está esperando?</h1>
+            <p>Confira os filmes em cartaz e os horários das sessões.</p>
+        
+            <!-- Container do carrossel de cartazes -->
+            <div class="carrossel-wrapper">
+                
+                <!-- Botão da seta esquerda -->
+                <button class="seta-carrossel esquerda" type="button" aria-label="Filmes anteriores" onclick="moverCarrossel(-1)">‹</button>
+
+                <!-- Grade deslizante manipulada por JS via id="carrossel-filmes" -->
+                <div class="grade-cartazes" id="carrossel-filmes">
+                    
+                    <!-- Cartaz 1 -->
+                    <article class="card-filme">
+                        <div class="card-topo">
+                            <img class="poster-filme" src="assets/cartaz-1.jpg" alt="Cartaz do filme ">
+                            <div class="info-filme">
+                                <h3>TITULO DO FILME</h3>
+                                <p class="meta-filme">País • Animação/Live-Action • Ano de Lançamento</p>
+                                <span class="tag-livre">Livre</span>
+                                <!-- Âncora para a seção de sinopse -->
+                                <a href="#sinopse-1" class="link-sinopse">Ver sinopse ↗</a>
+                            </div>
+                        </div>
+                        <hr class="divisor-card">
+                        <!-- Lista de sessões com horário e variação de áudio (dublado/legendado) -->
+                        <div class="card-horarios">
+                            <p class="titulo-horarios">HORÁRIOS</p>
+                            <div class="linha-horario">
+                                <span class="hora">14:00</span>
+                                <span class="tag-audio dublado">Dublado</span>
+                            </div>
+                            <div class="linha-horario">
+                                <span class="hora">16:00</span>
+                                <span class="tag-audio dublado">Dublado</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Cartaz 2 -->
+                    <article class="card-filme">
+                        <div class="card-topo">
+                            <img class="poster-filme" src="assets/cartaz-1.jpg" alt="Cartaz do filme ">
+                            <div class="info-filme">
+                                <h3>TITULO DO FILME</h3>
+                                <p class="meta-filme">País • Animação/Live-Action • Ano de Lançamento</p>
+                                <span class="tag-livre">Livre</span>
+                                <a href="#sinopse-1" class="link-sinopse">Ver sinopse ↗</a>
+                            </div>
+                        </div>
+                        <hr class="divisor-card">
+                        <div class="card-horarios">
+                            <p class="titulo-horarios">HORÁRIOS</p>
+                            <div class="linha-horario">
+                                <span class="hora">15:00</span>
+                                <span class="tag-audio dublado">Dublado</span>
+                            </div>
+                            <div class="linha-horario">
+                                <span class="hora">21:00</span>
+                                <span class="tag-audio dublado">Dublado</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cartaz 3 -->
+                    <article class="card-filme">
+                        <div class="card-topo">
+                            <img class="poster-filme" src="assets/cartaz-1.jpg" alt="Cartaz do filme ">
+                            <div class="info-filme">
+                                <h3>TITULO DO FILME</h3>
+                                <p class="meta-filme">País • Animação/Live-Action • Ano de Lançamento</p>
+                                <span class="tag-livre">Livre</span>
+                                <a href="#sinopse-1" class="link-sinopse">Ver sinopse ↗</a>
+                            </div>
+                        </div>
+                        <hr class="divisor-card">
+                        <div class="card-horarios">
+                            <p class="titulo-horarios">HORÁRIOS</p>
+                            <div class="linha-horario">
+                                <span class="hora">16:00</span>
+                                <span class="tag-audio dublado">Dublado</span>
+                            </div>
+                            <div class="linha-horario">
+                                <span class="hora">19:00</span>
+                                <span class="tag-audio dublado">Dublado</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cartaz 4 -->
+                    <article class="card-filme">
+                        <div class="card-topo">
+                            <img class="poster-filme" src="assets/cartaz-1.jpg" alt="Cartaz do filme ">
+                            <div class="info-filme">
+                                <h3>TITULO DO FILME</h3>
+                                <p class="meta-filme">País • Animação/Live-Action • Ano de Lançamento</p>
+                                <span class="tag-livre">Livre</span>
+                                <a href="#sinopse-1" class="link-sinopse">Ver sinopse ↗</a>
+                            </div>
+                        </div>
+                        <hr class="divisor-card">
+                        <div class="card-horarios">
+                            <p class="titulo-horarios">HORÁRIOS</p>
+                            <div class="linha-horario">
+                                <span class="hora">13:00</span>
+                                <span class="tag-audio legendado">Legendado</span>
+                            </div>
+                            <div class="linha-horario">
+                                <span class="hora">16:00</span>
+                                <span class="tag-audio legendado">Legendado</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Botão da seta direita -->
+                <button class="seta-carrossel direita" type="button" aria-label="Próximos filmes" onclick="moverCarrossel(1)">›</button>
+
+            </div>
+            <!-- Fecha a caixa do carrossel -->
+        </div>
+        
+        <!-- Seção sobre o cinema (alvo do link #espaco) -->
+        <div id="espaco">
+            <p>NOSSO ESPAÇO</p>
+            <h1>Conheça nosso cinema</h1>
+            <p>Um espaço pensado paraa reunir pessoas e compartilhar experiências através da cultura.</p> 
+        </div>
+        
+        <!-- Seção de endereço e localização (alvo do link #localizacao) -->
+        <div id="localizacao">
+            <br>
+            <h2>Onde estamos</h2>
+            <p>Endereço do cinema</p>
+        </div>
+
+        <!-- Bloco de feedback/avaliação do portal para comunidade -->
+        <div id="avaliacao">
+            <p>FEEDBACK</p>
+            <h1>Sua opinião importa</h1>
+            <p>Queremos saber o que você achou do noosso site. sua avaliação ajuda a melhorar a experiência com a comunidade.</p>
+            <h3>Como você avalia o site?</h3>
+        </div>
+    </main>
+</body>
+</html>
+
+
