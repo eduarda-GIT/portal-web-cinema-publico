@@ -15,7 +15,7 @@ Portal web informativo desenvolvido com a finalidade de centralizar e facilitar 
 
 ## 💡 Motivação e Propósito
 
-Atualmente, muitas informações sobre exibições e sessões de cinemas públicos acabam dispersas em redes sociais, dificultando a consulta rápida por parte da comunidade. Este projeto nasceu como uma **Atividade Extensionista** com o objetivo de democratizar o acesso à cultura local, oferecendo uma interface simples, responsiva e acessível para que moradores e visitantes encontrem as sessões em poucos cliques.
+Atualmente, muitas informações sobre exibições e sessões de cinemas públicos acabam dispersas em redes sociais, no caso do Espaço Cine Passeio, a programação é divulgada pelo perfil do Instagram @funjopeoficial, o que dificulta a consulta rápida por parte da comunidade. Este projeto nasceu como uma **Atividade Extensionista** com o objetivo de democratizar o acesso à cultura local, oferecendo uma interface simples, responsiva e acessível para que moradores e visitantes encontrem as sessões em poucos cliques.
 
 
 ## 🛠️ Tecnologias Utilizadas
