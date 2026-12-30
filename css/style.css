@@ -367,6 +367,7 @@ h2 {
   background-color: rgba(183, 21, 17, 0.3);
 }
 
+/* Informações adicionais do ingresso (ex: entrada gratuita, inteira, etc.) */
 #programacao .info-entrada {
   margin-top: 10px; 
   margin-right: 0;
@@ -378,6 +379,106 @@ h2 {
   font-weight: 500;
   color: #4ade80;
   max-width: none; 
+}
+
+/* ----Seleção das datas---- */
+/* Barra de botões de datas acima do carrossel */
+.seletor-dias {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin-top: 24px;
+  margin-bottom: 16px;
+  padding: 4px 0 8px;
+  overflow-x: auto; /* no celular permite deslizar sem espremer */
+  scrollbar-width: none;
+}
+
+/* Chrome, Edge, Opera e Safari: esconde a barra de rolagem horizontal */
+.seletor-dias::-webkit-scrollbar {
+  display: none;
+}
+
+/* Botão individual de cada data (cresce por igual até o fim do contêiner) */
+.dia-btn {
+  flex: 1 1 0; /* Distribui a largura igualmente entre todos os botões */
+  min-width: 64px; /* Impede que os botões fiquem estreitos demais no mobile */
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #191c22;
+  color: #d1d5db;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Feedback visual ao passar o mouse sobre uma data inativa */
+.dia-btn:hover {
+  border-color: rgba(212, 180, 131, 0.6);
+  background-color: #232730;
+  color: #f9fafb;
+  transform: translateY(-2px);
+}
+
+/* Estado visual claro para o dia ativo */
+.dia-btn.ativo {
+  background-color: #d4b483;
+  border-color: #d4b483;
+  color: #141414;
+}
+
+/* Estado visual para o dia selecionado (vermelho cinema sobrescreve o bloco dourado acima) */
+.dia-btn.ativo {
+  background-color: #b71511; /* vermelho cinema do seu menu (ou troque por #d4b483) */
+  border-color: #b71511;
+  color: #ffffff;
+}
+
+/* Realce sutil ao passar o mouse sobre o botão que já está ativo */
+.dia-btn.ativo:hover {
+  background-color: #d01c17;
+  border-color: #d01c17;
+  color: #ffffff;
+}
+
+/* Sigla do dia da semana (ex.: SEX, SÁB, DOM) */
+.dia-semana {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Número do dia em destaque abaixo da sigla */
+.dia-numero {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Animação rápida para dar sensação de troca real ao filtrar os filmes */
+@keyframes trocarDiaCard {
+  from {
+    opacity: 0.25;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplica a animação de troca aos cards atualizados pelo JavaScript */
+.card-filme.animar-troca {
+  animation: trocarDiaCard 0.26s ease-out;
 }
 
 /* Responsividade: 2 cards no tablet, 1 card no celular */

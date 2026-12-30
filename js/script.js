@@ -24,4 +24,141 @@ function moverCarrossel(direcao) {
   });
 }
 
+// Lista fixa das datas com programação disponível no mês (valor ISO para filtro e rótulos para exibição)
+const DIAS_DA_SEMANA = [
+  { valor: "todos", semana: "MÊS", numero: "Dezembro" },
+  { valor: "2026-12-04", semana: "SEX", numero: "04" },
+  { valor: "2026-12-05", semana: "SÁB", numero: "05" },
+  { valor: "2026-12-06", semana: "DOM", numero: "06" },
+  { valor: "2026-12-11", semana: "SEX", numero: "11" },
+  { valor: "2026-12-12", semana: "SÁB", numero: "12" },
+  { valor: "2026-12-13", semana: "DOM", numero: "13" },
+  { valor: "2026-12-18", semana: "SEX", numero: "18" },
+  { valor: "2026-12-19", semana: "SÁB", numero: "19" },
+  { valor: "2026-12-20", semana: "DOM", numero: "20" },
+  { valor: "2026-12-26", semana: "SÁB", numero: "26" },
+  { valor: "2026-12-27", semana: "DOM", numero: "27" }
+];
+
+function renderizarSeletorDias(diaAtivo = "todos") {
+  const container = document.getElementById("seletor-dias");
+
+  // Evita erro caso a página não tenha o elemento do seletor
+  if (!container) return;
+
+  // Converte o array em HTML de botões e junta em uma string única para reduzir repaints
+  container.innerHTML = DIAS_DA_SEMANA.map((dia) => {
+    const ativo = dia.valor === diaAtivo;
+    return `
+      <button
+        class="dia-btn ${ativo ? "ativo" : ""}"
+        type="button"
+        data-dia="${dia.valor}"
+        aria-selected="${ativo}"
+      >
+        <span class="dia-semana">${dia.semana}</span>
+        <span class="dia-numero">${dia.numero}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+/**
+ * Atualiza o texto de status e aplica uma transição suave nos cards visíveis
+ * para deixar clara a troca entre dias (mesmo quando a lista é parecida).
+ */
+function atualizarFeedbackTrocaDia(diaSelecionado, quantidadeVisivel) {
+  const textoEl = document.getElementById("texto-dia-ativo");
+  const contadorEl = document.getElementById("contador-filmes");
+
+  // Busca os rótulos do dia selecionado na lista de datas 
+  const infoDia = DIAS_DEZEMBRO.find((d) => d.valor === diaSelecionado);
+
+  if (textoEl) {
+    if (!infoDia || diaSelecionado === "todos") {
+      textoEl.innerHTML = "Programação completa de <strong>dezembro</strong>";
+    } else {
+      textoEl.innerHTML = `Sessões de <strong>${infoDia.semana}, ${infoDia.numero}/12</strong>`;
+    }
+  }
+
+  if (contadorEl) {
+    contadorEl.textContent =
+      quantidadeVisivel === 1 ? "1 filme" : `${quantidadeVisivel} filmes`;
+  }
+}
+
+// Filtra os cartazes de filmes pelo atributo data-dias e reaplica a animação de troca.
+function filtrarFilmesPorDia(diaSelecionado) {
+  const cards = Array.from(document.querySelectorAll(".card-filme"));
+  // Usa o ID do trilho do carrossel 
+  const carrossel = document.querySelector(".carrossel-filmes");
+  let visiveis = 0;
+
+  cards.forEach((card) => {
+    // Lê as datas separadas por vírgula configuradas no HTML (data-dias="...")
+    const diasDoFilme = (card.dataset.dias || "")
+      .split(",")
+      .map((data) => data.trim());
+
+    const passaNesseDia =
+      diaSelecionado === "todos" || diasDoFilme.includes(diaSelecionado);
+
+    card.style.display = passaNesseDia ? "" : "none";
+    card.classList.remove("animar-troca");
+
+    if (passaNesseDia) {
+      visiveis += 1;
+      // Força reflow para reiniciar a animação mesmo em cliques rápidos
+      void card.offsetWidth;
+      card.classList.add("animar-troca");
+    }
+  });
+
+  atualizarFeedbackTrocaDia(diaSelecionado, visiveis);
+
+  // Volta o carrossel para o início ao trocar o filtro de data
+  if (carrossel) {
+    carrossel.scrollTo({ left: 0, behavior: "smooth" });
+  }
+}
+
+/**
+ * Conecta o clique nos botões de data para:
+ * 1) Atualizar o destaque visual (.ativo) e o aria-selected
+ * 2) Chamar o filtro dos filmes no carrossel
+ */
+function ativarSelecaoDias() {
+  const container = document.getElementById("seletor-dias");
+  if (!container) return;
+
+  // Remove o destaque de todos os botões antes de marcar o atual
+  container.addEventListener("click", (evento) => {
+    const botao = evento.target.closest(".dia-btn");
+    if (!botao) return;
+
+    // Remove o destaque de todos os botões
+    container.querySelectorAll(".dia-btn").forEach((btn) => {
+      btn.classList.remove("ativo");
+      btn.setAttribute("aria-selected", "false");
+    });
+
+    // Ativa o botão clicado para acessibilidade e estilo
+    botao.classList.add("ativo");
+    botao.setAttribute("aria-selected", "true");
+
+    // Filtra os filmes usando o data-dia do botão (ex: "2026-12-04")
+    const diaSelecionado = botao.dataset.dia;
+    filtrarFilmesPorDia(diaSelecionado);
+  });
+}
+
+// Inicializa o seletor, os eventos e o estado padrão assim que o DOM estiver pronto
+document.addEventListener("DOMContentLoaded", () => {
+  renderizarSeletorDias("todos");
+  ativarSelecaoDias();
+  filtrarFilmesPorDia("todos");
+});
+
+
 
