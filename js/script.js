@@ -25,7 +25,7 @@ function moverCarrossel(direcao) {
 }
 
 // Lista fixa das datas com programação disponível no mês (valor ISO para filtro e rótulos para exibição)
-const DIAS_DA_SEMANA = [
+const DIAS_DEZEMBRO = [
   { valor: "todos", semana: "MÊS", numero: "Dezembro" },
   { valor: "2026-12-04", semana: "SEX", numero: "04" },
   { valor: "2026-12-05", semana: "SÁB", numero: "05" },
@@ -47,7 +47,7 @@ function renderizarSeletorDias(diaAtivo = "todos") {
   if (!container) return;
 
   // Converte o array em HTML de botões e junta em uma string única para reduzir repaints
-  container.innerHTML = DIAS_DA_SEMANA.map((dia) => {
+  container.innerHTML = DIAS_DEZEMBRO.map((dia) => {
     const ativo = dia.valor === diaAtivo;
     return `
       <button
@@ -158,6 +158,42 @@ document.addEventListener("DOMContentLoaded", () => {
   renderizarSeletorDias("todos");
   ativarSelecaoDias();
   filtrarFilmesPorDia("todos");
+});
+
+/**
+ * Registra um único ouvinte no carrossel (delegação de eventos) para abrir ou
+ * fechar a sinopse apenas do cartaz clicado, mantendo os demais intactos.
+ */
+function ativarToggleSinopse() {
+  const carrossel = document.getElementById("carrossel-filmes");
+  // Interrompe com segurança se o contêiner de cartazes não existir na página
+  if (!carrossel) return;
+
+  carrossel.addEventListener("click", (evento) => {
+    // Garante que o clique veio do botão de sinopse (mesmo se houver ícone/texto interno)
+    const botao = evento.target.closest(".link-sinopse");
+    if (!botao) return;
+
+    const card = botao.closest(".card-filme");
+    const box = card?.querySelector(".sinopse-box");
+    if (!card || !box) return;
+
+    // Alterna o estado visual apenas no card alvo para o CSS expandir a sinopse
+    const estaAberta = card.classList.toggle("sinopse-aberta");
+
+    // Sincroniza atributos ARIA para leitores de tela e atualiza o rótulo do botão
+    botao.setAttribute("aria-expanded", estaAberta);
+    box.setAttribute("aria-hidden", !estaAberta);
+    botao.textContent = estaAberta ? "Ocultar sinopse ↑" : "Ver sinopse ↗";
+  });
+}
+
+// Inicializa o seletor de datas, os filtros, o estado padrão e o toggle de sinopses após o DOM carregar
+document.addEventListener("DOMContentLoaded", () => {
+  renderizarSeletorDias("todos");
+  ativarSelecaoDias();
+  filtrarFilmesPorDia("todos");
+  ativarToggleSinopse();
 });
 
 

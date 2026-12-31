@@ -112,9 +112,10 @@ h2 {
 /* Separador inferior padrão entre as seções principais do conteúdo */
 #inicio,
 #programacao,
+#espaco,
 #localizacao {
-  padding-bottom: clamp(32px, 5vw, 56px); /* respiro entre o conteúdo e a linha */
-  margin-bottom: clamp(32px, 5vw, 56px); /* respiro entre a linha e a próxima seção */
+  padding-bottom: clamp(32px, 5vw, 32px); /* respiro entre o conteúdo e a linha */
+  margin-bottom: clamp(32px, 5vw, 32px); /* respiro entre a linha e a próxima seção */
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -122,7 +123,7 @@ h2 {
 #inicio h2,
 #programacao h1,
 #espaco h1,
-#localizacao h2,
+#localizacao h1,
 #avaliacao h1 {
   margin: 0 0 12px;
   line-height: 1.2;
@@ -162,7 +163,7 @@ h2 {
 /* Container do carrossel com posicionamento para as setas laterais */
 .carrossel-wrapper {
   position: relative;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 /* Trilho horizontal de cartazes controlado por variáveis de coluna e espaçamento */
@@ -170,6 +171,7 @@ h2 {
   --gap: 24px;
   --colunas: 3;
   display: flex;
+  align-items: flex-start;
   gap: var(--gap);
   overflow-x: auto; /* Ativa a rolagem horizontal */
   scroll-snap-type: x mandatory; /* Trava o card alinhado ao soltar */
@@ -182,6 +184,51 @@ h2 {
 /* Chrome, Edge, Opera e Safari */
 .grade-cartazes::-webkit-scrollbar {
   display: none;
+}
+
+/* Zera o estilo padrão de botão para continuar idêntico ao link dourado anterior */
+button.link-sinopse {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Contêiner expansível usando grid-template-rows para animar altura */
+.sinopse-box {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -18px;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+}
+
+.sinopse-conteudo {
+  overflow: hidden;
+}
+
+/* Estado aberto: revela a sinopse suavemente */
+.card-filme.sinopse-aberta .sinopse-box {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+}
+
+.titulo-sinopse {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #d4b483;
+}
+
+.texto-sinopse {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
 }
 
 /* Controles laterais do carrossel */
@@ -479,6 +526,102 @@ h2 {
 /* Aplica a animação de troca aos cards atualizados pelo JavaScript */
 .card-filme.animar-troca {
   animation: trocarDiaCard 0.26s ease-out;
+}
+
+/* ----Galeria do cinema---- */
+/* Grade responsiva para distribuir as fotos do espaço sem estourar o container */
+.galeria-espaco {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Padroniza o enquadramento e o acabamento visual das fotos da galeria */
+.galeria-espaco img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: block;
+}
+
+/* ----Seção de localização---- */
+/* Divide endereço e mini mapa lado a lado no desktop */
+.localizacao-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.35fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+/* Remove o itálico padrão de <address> e mantém o ritmo tipográfico do portal */
+.endereco-cinema {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.endereco-cinema p {
+  margin: 0;
+  color: #d1d5db;
+  line-height: 1.55;
+}
+
+/* Link discreto para abrir o mapa em nova aba sem competir com o iframe */
+.link-mapa-texto {
+  display: inline-block;
+  margin-top: 14px;
+  color: #d4b483;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.link-mapa-texto:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Moldura do mini mapa alinhada ao tema escuro do portal */
+.mapa-wrapper {
+  width: 50%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #191c22;
+}
+
+.mapa-embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Empilha endereço e mapa no tablet e no celular */
+@media (max-width: 820px) {
+  .localizacao-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Adapta a galeria para 2 colunas no tablet e 1 coluna no celular */
+@media (max-width: 980px) {
+  .galeria-espaco {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .galeria-espaco {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsividade: 2 cards no tablet, 1 card no celular */
