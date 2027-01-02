@@ -53,6 +53,7 @@ function renderizarSeletorDias(diaAtivo = "todos") {
       <button
         class="dia-btn ${ativo ? "ativo" : ""}"
         type="button"
+        role="tab"
         data-dia="${dia.valor}"
         aria-selected="${ativo}"
       >
@@ -63,37 +64,12 @@ function renderizarSeletorDias(diaAtivo = "todos") {
   }).join("");
 }
 
-/**
- * Atualiza o texto de status e aplica uma transição suave nos cards visíveis
- * para deixar clara a troca entre dias (mesmo quando a lista é parecida).
- */
-function atualizarFeedbackTrocaDia(diaSelecionado, quantidadeVisivel) {
-  const textoEl = document.getElementById("texto-dia-ativo");
-  const contadorEl = document.getElementById("contador-filmes");
-
-  // Busca os rótulos do dia selecionado na lista de datas 
-  const infoDia = DIAS_DEZEMBRO.find((d) => d.valor === diaSelecionado);
-
-  if (textoEl) {
-    if (!infoDia || diaSelecionado === "todos") {
-      textoEl.innerHTML = "Programação completa de <strong>dezembro</strong>";
-    } else {
-      textoEl.innerHTML = `Sessões de <strong>${infoDia.semana}, ${infoDia.numero}/12</strong>`;
-    }
-  }
-
-  if (contadorEl) {
-    contadorEl.textContent =
-      quantidadeVisivel === 1 ? "1 filme" : `${quantidadeVisivel} filmes`;
-  }
-}
 
 // Filtra os cartazes de filmes pelo atributo data-dias e reaplica a animação de troca.
 function filtrarFilmesPorDia(diaSelecionado) {
   const cards = Array.from(document.querySelectorAll(".card-filme"));
   // Usa o ID do trilho do carrossel 
-  const carrossel = document.querySelector(".carrossel-filmes");
-  let visiveis = 0;
+  const carrossel = document.getElementById("carrossel-filmes");
 
   cards.forEach((card) => {
     // Lê as datas separadas por vírgula configuradas no HTML (data-dias="...")
@@ -108,18 +84,19 @@ function filtrarFilmesPorDia(diaSelecionado) {
     card.classList.remove("animar-troca");
 
     if (passaNesseDia) {
-      visiveis += 1;
       // Força reflow para reiniciar a animação mesmo em cliques rápidos
       void card.offsetWidth;
       card.classList.add("animar-troca");
     }
   });
-
-  atualizarFeedbackTrocaDia(diaSelecionado, visiveis);
-
-  // Volta o carrossel para o início ao trocar o filtro de data
+  // Volta o carrossel para o início sem disputar com scroll-snap/scroll-behavior
   if (carrossel) {
-    carrossel.scrollTo({ left: 0, behavior: "smooth" });
+    carrossel.classList.add("reset-scroll");
+    carrossel.scrollLeft = 0;
+
+    requestAnimationFrame(() => {
+      carrossel.classList.remove("reset-scroll");
+    });
   }
 }
 
@@ -153,13 +130,6 @@ function ativarSelecaoDias() {
   });
 }
 
-// Inicializa o seletor, os eventos e o estado padrão assim que o DOM estiver pronto
-document.addEventListener("DOMContentLoaded", () => {
-  renderizarSeletorDias("todos");
-  ativarSelecaoDias();
-  filtrarFilmesPorDia("todos");
-});
-
 /**
  * Registra um único ouvinte no carrossel (delegação de eventos) para abrir ou
  * fechar a sinopse apenas do cartaz clicado, mantendo os demais intactos.
@@ -184,7 +154,73 @@ function ativarToggleSinopse() {
     // Sincroniza atributos ARIA para leitores de tela e atualiza o rótulo do botão
     botao.setAttribute("aria-expanded", estaAberta);
     box.setAttribute("aria-hidden", !estaAberta);
-    botao.textContent = estaAberta ? "Ocultar sinopse ↑" : "Ver sinopse ↗";
+    box.inert = !estaAberta;
+    botao.textContent = estaAberta ? "Ocultar sinopse ↑" : "Ver sinopse ↓";
+    
+  });
+}
+
+/**
+ * Abre as fotos de .galeria-espaco em tela cheia com navegação
+ * por botões, teclado (setas/Esc) e clique fora da imagem.
+ */
+function ativarLightboxGaleria() {
+  const fotos = Array.from(document.querySelectorAll(".galeria-espaco img"));
+  const modal = document.getElementById("lightbox-galeria");
+  if (!fotos.length || !modal) return;
+
+  const imgAmpliada = modal.querySelector(".lightbox-imagem");
+  const legenda = modal.querySelector(".lightbox-legenda");
+  const btnFechar = modal.querySelector(".lightbox-fechar");
+  const btnAnterior = modal.querySelector(".lightbox-nav.anterior");
+  const btnProximo = modal.querySelector(".lightbox-nav.proximo");
+
+  let indiceAtual = 0;
+  let ultimoFoco = null;
+
+  function atualizarFoto(indice) {
+    // Faz o ciclo circular (da última volta para a primeira e vice-versa)
+    indiceAtual = (indice + fotos.length) % fotos.length;
+    const foto = fotos[indiceAtual];
+
+    imgAmpliada.src = foto.currentSrc || foto.src;
+    imgAmpliada.alt = foto.alt;
+    legenda.textContent = `${foto.alt} (${indiceAtual + 1} / ${fotos.length})`;
+  }
+
+  function abrir(indice) {
+    ultimoFoco = document.activeElement;
+    atualizarFoto(indice);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    btnFechar?.focus();
+  }
+
+  function fechar() {
+    modal.hidden = true;
+    imgAmpliada.src = "";
+    document.body.style.overflow = "";
+    ultimoFoco?.focus();
+  }
+
+  fotos.forEach((foto, indice) => {
+    foto.addEventListener("click", () => abrir(indice));
+  });
+
+  btnFechar?.addEventListener("click", fechar);
+  btnAnterior?.addEventListener("click", () => atualizarFoto(indiceAtual - 1));
+  btnProximo?.addEventListener("click", () => atualizarFoto(indiceAtual + 1));
+
+  // Fecha ao clicar no fundo escuro fora do conteúdo
+  modal.addEventListener("click", (evento) => {
+    if (evento.target === modal) fechar();
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (modal.hidden) return;
+    if (evento.key === "Escape") fechar();
+    if (evento.key === "ArrowLeft") atualizarFoto(indiceAtual - 1);
+    if (evento.key === "ArrowRight") atualizarFoto(indiceAtual + 1);
   });
 }
 
@@ -194,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ativarSelecaoDias();
   filtrarFilmesPorDia("todos");
   ativarToggleSinopse();
+  ativarLightboxGaleria();
 });
 
 

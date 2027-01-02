@@ -8,9 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Importa as famílias tipográficas usadas na interface (Inter para leitura e Outfit para destaques) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
-    <!-- HTML, Folha de estilos principal do portal -->
     <link rel="stylesheet" href="css/style.css">
-    <!-- JavaScript, "defer" adia a execução do JS até o HTML terminar de carregar, evitando bloqueio da renderização -->
+    <!-- "defer" adia a execução do JS até o HTML terminar de carregar, evitando bloqueio da renderização -->
     <script src="js/script.js" defer></script>
 
     <title>Espaço Cinema Passeio</title>
@@ -23,7 +22,7 @@
             <div class="marca">
                 <!-- Identificação do cinema (título principal e subtítulo/slogan) -->
                 <h1 class="logo">Espaço Cinema Passeio</h1>
-                <h4 class="tagline">CULTURA PERTO DE VOCÊ</h4>
+                <p class="tagline">CULTURA PERTO DE VOCÊ</p>
             </div>
 
             <!-- Menu de navegação por âncoras para as seções da página -->
@@ -40,18 +39,23 @@
     <main class="container">
 
         <!-- Seção inicial (alvo do link #inicio) com imagem de destaque e chamada principal -->
-        <div id="inicio">
-            <img id="foto-cinema" src="assets/Pipoca_em_destaque_no_cinema.png" alt="Pipoca em destaque no cinema">
-            <h2>O cinema é de todos. A experiência também</h2>
+        <section id="inicio" aria-labelledby="titulo-inicio">
+            <img 
+                id="foto-cinema" 
+                src="assets/Pipoca_em_destaque_no_cinema.png" 
+                alt="Pipoca em destaque no cinema"
+                decoding="async"
+                fetchpriority="high"
+            >
+            <h2 id="titulo-inicio">O cinema é de todos. A experiência também</h2>
             <p>Descubra histórias, conheça novas culturas e aproveite o cinema pertinho de você.</p>
-            <br>
-            <h4 class="aviso-gratuito">Todas as sessões têm entrada gratuita, retirada de ingressos até 1h antes da sessão .</h4>
-        </div>
+            <h4 class="aviso-gratuito">Todas as sessões têm entrada gratuita, retirada de ingressos até 1h antes da sessão.</h4>
+        </section>
 
         <!-- Seção de programação com cabeçalho introdutório e carrossel de filmes em cartaz -->
-        <div id="programacao">
+        <section id="programacao" aria-labelledby="titulo-programacao">
             <p>PROGRAMAÇÃO</p>
-            <h1>O que está esperando?</h1>
+            <h1 id="titulo-programacao">O que está esperando?</h1>
             <p>Confira os filmes em cartaz e os horários das sessões.</p>
             
             <!-- Seletor de dias de dezembro -->
@@ -69,14 +73,14 @@
                     <!-- Cartaz 1 -->
                     <article class="card-filme" data-dias="2026-12-04,2026-12-05,2026-12-06">
                         <div class="card-topo">
-                            <img class="poster-filme" src="assets/ilustre_desconhecida.jpg" alt="A Ilustre Desconhecida ">
+                            <img class="poster-filme" src="assets/ilustre_desconhecida.jpg" alt="A Ilustre Desconhecida">
                             <div class="info-filme">
                                 <h3>A Ilustre Desconhecida</h3>
                                 <p class="meta-filme">Marc Fitoussi • Ficção • 1h 46min</p>
                                 <span class="tag-livre">Livre</span>
                                <!-- Botão acessível que aciona a abertura/fechamento da sinopse -->
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -86,8 +90,12 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Corinne Maclou é figurante. Ela participa de uma filmagem atrás da outra, 
+                                    na esperança de ser notada e, finalmente, conseguir um papel de verdade. 
+                                    Quando seu caminho se cruza com o de Sandrine Kiberlain e uma relação 
+                                    começa a se formar entre as duas, Corinne espera realizar seu sonho. 
+                                    Mas será que a famosa atriz realmente vai ajudá-la a conquistar seu espaço 
+                                    no meio do cinema?
                                 </p>
                             </div>
                         </div>
@@ -113,7 +121,7 @@
                                 <p class="meta-filme">Pauline Brunner, Marion Varlé • Ficção • 1h 32min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -121,8 +129,10 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Recém-divorciada, Fanny, uma mulher de trinta e poucos anos de Fécamp,
+                                    só guarda do casamento um sofá de couro sintético e dívidas que se recusa a pagar.
+                                    Apesar de uma ânsia ardente por liberdade, essa trabalhadora fica atolada na rotina.
+                                    Até o dia em que cruza o caminho de Anémone, uma sereia profissional de passagem pela região.
                                 </p>
                             </div>
                         </div>
@@ -147,7 +157,7 @@
                                 <p class="meta-filme">Jean-Luc Gaget • Ficção • 1h 26min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -155,8 +165,10 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Um dia, Clémence percebe que ninguém jamais a admirou. Iludida pelas lembranças
+                                    de uma infância caótica, ela conhece um tal de Paul, um pequeno empresário autoritário
+                                    a quem nada nem ninguém impressiona. Ela então pensa que é hora de se perguntar 
+                                    uma única questão: "E se eu valesse mais do que imagino?"
                                 </p>
                             </div>
                         </div>
@@ -181,7 +193,7 @@
                                 <p class="meta-filme">Torquato Joel • Documentário • 17 min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -189,8 +201,8 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    As condições limítrofes da vida de um garimpeiro para extrair uma das 
+                                    matérias-primas que atende às demandas do mundo tecnológico.
                                 </p>
                             </div>
                         </div>
@@ -214,7 +226,7 @@
                                 <p class="meta-filme">Diego Benevides • Documentário • 15 min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -222,8 +234,8 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    A matilha da pequena comunidade dos Monteiros, no interior da Paraíba,
+                                    espera mais um ano de banquete farto em oferta à promessa de São Lázaro.
                                 </p>
                             </div>
                         </div>
@@ -232,7 +244,7 @@
                             <p class="titulo-horarios">HORÁRIOS</p>
                             <div class="linha-horario">
                                 <span class="hora">19:00</span>
-                                <span class="tag-audio nacional">Naciona</span>
+                                <span class="tag-audio nacional">Nacional</span>
                             </div>
                             <p class="info-entrada">Entrada gratuita • Retirada até 1h antes</p>
                         </div>
@@ -247,7 +259,7 @@
                                 <p class="meta-filme">Gian Orsini • Documentário • 29 min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -255,8 +267,7 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Entre o sono e a vigília, dois detetives particulares trabalham na cidade de João Pessoa.
                                 </p>
                             </div>
                         </div>
@@ -277,10 +288,10 @@
                             <img class="poster-filme" src="assets/peixonauta.jpg" alt="Peixonauta o Filme">
                             <div class="info-filme">
                                 <h3>Peixonauta o Filme</h3>
-                                <p class="meta-filme">Cecilia C., kiko M., Rodrigo Eba • Animação • 1h 17min</p>
+                                <p class="meta-filme">Cecilia C., Kiko M., Rodrigo Eba • Animação • 1h 17min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -288,8 +299,11 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Quando o Doutor Jardim desaparece misteriosamente na cidade, Peixonauta, Marina e Zico
+                                    partem em sua busca. Mas, ao chegarem lá, se deparam com um enigma ainda maior:
+                                    todos os habitantes sumiram sem deixar rastros! Para desvendar o mistério e salvar a todos,
+                                    Peixonauta precisará unir forças com seus amigos e embarcar em sua maior aventura,
+                                    explorando os segredos e desafios da cidade grande pela primeira vez.
                                 </p>
                             </div>
                         </div>
@@ -313,7 +327,7 @@
                                 <p class="meta-filme">Mini Kerti • Documentário • 1h 30min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -321,8 +335,10 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    O documentário celebra o álbum "Refavela" do cantor Gilberto Gil, lançado em 1977,
+                                    com participação do antropólogo Hermano Vianna e dos músicos Dom Filó, Paulinho Camafeu e Vovô do Ilê,
+                                    destaca a relevância do disco ao longo do tempo até hoje, além de exibir arquivos,
+                                    depoimentos inéditos e o show de Gil em 2017 na Concha Acústica de Salvador.
                                 </p>
                             </div>
                         </div>
@@ -346,7 +362,7 @@
                                 <p class="meta-filme">Marão • Animação • 8 min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -354,8 +370,7 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    O cotidiano de uma criança com bronquite durante sua infância em Nilópolis.
                                 </p>
                             </div>
                         </div>
@@ -379,7 +394,7 @@
                                 <p class="meta-filme">Christopher Faust • Ficção • 14 min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -387,8 +402,11 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Fábula sobre uma criança que, devido a uma rara doença, tem barba. Felipe gosta de ser como é,
+                                    mas se sente deslocado, pois as outras pessoas costumam olhá-lo de maneira diferente.
+                                    Quando seus pais decidem submetê-lo a uma moderna cirurgia de remoção de pelos, 
+                                    o garoto precisará tomar uma decisão drástica, que mostrará a seus pais e à cidade inteira que,
+                                    às vezes, vale a pena lutar pelo que realmente se é.
                                 </p>
                             </div>
                         </div>
@@ -412,7 +430,7 @@
                                 <p class="meta-filme">Analúcia de Godoi • Animação • 9 min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -420,8 +438,8 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Um menino chamado Bruno conta como começou a perceber a si mesmo e o mundo ao seu redor,
+                                    desde quando ainda estava na barriga da sua mãe.
                                 </p>
                             </div>
                         </div>
@@ -445,7 +463,7 @@
                                 <p class="meta-filme">Felipe Gontijo • Ficção • 1h 17min</p>
                                 <span class="tag-livre">Livre</span>
                                 <button class="link-sinopse" type="button" aria-expanded="false">
-                                    Ver sinopse ↗
+                                    Ver sinopse ↓
                                 </button>
                             </div>
                         </div>
@@ -453,8 +471,11 @@
                             <div class="sinopse-conteudo">
                                 <p class="titulo-sinopse">SINOPSE</p>
                                 <p class="texto-sinopse">
-                                    Coloque aqui o texto completo da sinopse do filme. Quando o usuário clicar em "Ver sinopse", 
-                                    apenas este card vai esticar suavemente para exibir este parágrafo.
+                                    Frustrado com a carreira, um ex-astro mirim foge de um revival na TV e se refugia com o avô,
+                                    que não via desde a infância. No refúgio, ele descobre que o quadrinista aposentado decidiu
+                                    se tornar um super-herói. A parceria improvável se transforma em amizade conforme o neto
+                                    é cativado pelo amor que o avô tem pela vida. Os dois embarcam em uma jornada de humor, ternura
+                                    e novas perspectivas sobre a vida.
                                 </p>
                             </div>
                         </div>
@@ -475,13 +496,13 @@
 
             </div>
             <!-- Fecha a caixa do carrossel -->
-        </div>
+        </section>
         
         <!-- Seção sobre o cinema (alvo do link #espaco) -->
-        <div id="espaco">
+        <section id="espaco" aria-labelledby="titulo-espaco">
             <p>NOSSO ESPAÇO</p>
-            <h1>Conheça nosso cinema</h1>
-            <p>Um espaço pensado paraa reunir pessoas e compartilhar experiências através da cultura.</p> 
+            <h1 id="titulo-espaco">Conheça nosso cinema</h1>
+            <p>Um espaço pensado para reunir pessoas e compartilhar experiências através da cultura.</p> 
 
             <div class="galeria-espaco">
                 <img src="assets/cinema_passeio_1.webp" alt="Vista do Espaço Cinema Passeio - foto 1">
@@ -491,11 +512,11 @@
                 <img src="assets/cinema_passeio_5.webp" alt="Vista do Espaço Cinema Passeio - foto 5">
                 <img src="assets/cinema_passeio_6.webp" alt="Vista do Espaço Cinema Passeio - foto 6">
             </div>
-        </div>
+        </section>
         
         <!-- Seção de endereço e localização (alvo do link #localizacao) -->
-        <div id="localizacao">
-            <h1>Onde estamos</h1>
+        <section id="localizacao" aria-labelledby="titulo-localizacao">
+            <h1 id="titulo-localizacao">Onde estamos</h1>
             <address class="endereco-cinema">
                 <p><strong>Espaço Cinema Passeio</strong></p>
                 <p>Av. Cap. João Freire, 186 - Torre</p>
@@ -512,12 +533,12 @@
                     allowfullscreen
                 ></iframe>
             </div>
-        </div>
+        </section>
 
         <!-- Bloco de feedback/avaliação do portal para comunidade -->
-        <div id="avaliacao">
+        <section id="avaliacao" aria-labelledby="titulo-avaliacao">
             <p>FEEDBACK</p>
-            <h1>Sua opinião importa</h1>
+            <h1 id="titulo-avaliacao">Sua opinião importa</h1>
             <p>Queremos saber o que você achou do nosso site. Sua avaliação ajuda a melhorar a experiência com a comunidade.</p>
             <h3>Como você avalia o site?</h3>
 
@@ -527,24 +548,44 @@
                     title="Formulário de avaliação do Espaço Cinema Passeio"
                     src="https://docs.google.com/forms/d/e/1FAIpQLSceEqSGoGh_6JoKK1BR9UXcJEEq9UK_9e5MLVErN7_3n92sHA/viewform?usp=header"
                     loading="lazy"
-                >
-                    Carregando formulário…
-                </iframe>
+                ></iframe>
             </div>
-        </div>
+                <p class="fallback-forms">
+                    Não consegue ver o formulário?
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSceEqSGoGh_6JoKK1BR9UXcJEEq9UK_9e5MLVErN7_3n92sHA/viewform?usp=header" target="_blank" rel="noopener noreferrer">
+                        Abrir avaliação em nova aba
+                    </a>.
+                </p>
+        </section>
     </main>
     <!-- Rodapé institucional com créditos e aviso acadêmico -->
     <footer class="rodape">
         <div class="container rodape-conteudo">
             <div class="rodape-info">
-                <p class="rodape-marca">Espaço Cinema Passeio</p>
-                <p class="rodape-texto">Portal informativo de programação cultural • João Pessoa - PB</p>
+            <p class="rodape-marca">Espaço Cinema Passeio</p>
+            <p class="rodape-texto">Portal informativo de programação cultural • João Pessoa - PB</p>
+            </div>
+
+            <div class="rodape-logo-box">
+            <img class="rodape-logo" src="assets/logo.png" alt="Espaço Cinema Passeio">
             </div>
         </div>
         <div class="rodape-copy">
             <p>© 2026 Espaço Cinema Passeio — Projeto de Extensão Universitária</p>
         </div>
     </footer>
+    <!-- Lightbox da galeria do espaço -->
+    <div class="lightbox" id="lightbox-galeria" role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto" hidden>
+        <button class="lightbox-fechar" type="button" aria-label="Fechar imagem">×</button>
+        <button class="lightbox-nav anterior" type="button" aria-label="Foto anterior">‹</button>
+
+        <figure class="lightbox-conteudo">
+            <img class="lightbox-imagem" src="" alt="">
+            <figcaption class="lightbox-legenda"></figcaption>
+        </figure>
+
+        <button class="lightbox-nav proximo" type="button" aria-label="Próxima foto">›</button>
+    </div>
 </body>
 </html>
 
